@@ -4,7 +4,7 @@
   ...
 }: {
   programs = {
-    firefox.enable = true;
+    # firefox.enable = true;
     dconf.enable = true;
     zsh.enable = true;
 
@@ -14,7 +14,7 @@
         enable = true;
         extraArgs = "--keep-since 4d --keep 3";
       };
-      flake = "/home/donda/nix";
+      flake = "/home/jojke/nix";
     };
 
     appimage = {
@@ -24,7 +24,5 @@
         extraPkgs = pkgs: [pkgs.xorg.libxshmfence];
       };
     };
-
-    ssh.askPassword = lib.mkForce "${pkgs.plasma5Packages.ksshaskpass.out}/bin/ksshaskpass";
   };
 }

@@ -74,20 +74,20 @@
             lctl lmet lalt           spc            ralt rmet rctl
             )
 
+            (deflayer qwerty
+            @cmk 1    2    3    4    5    6    7    8    9    0    -    =    bspc
+            tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+            caps a    s    d    f    g    h    j    k    l    ;    '    ret
+            lsft z    x    c    v    b    n    m    ,    .    /    rsft
+            lctl lmet lalt           spc            ralt rmet rctl
+            )
+
             (deflayer colemak-dh
             @qwr 1    2    3    4    5    6    7    8    9    0    -    =    bspc
             tab  q    w    f    p    b    j    l    u    y    ;    [    ]    \
             @cap @a2  @r2  @s2  @t2  g    m    @n2  @e2  @i2  @o2  '    ret
             lsft z    x    c    d    v    k    h    ,    .    /    rsft
             lctl lmet lalt           @spc           ralt rmet rctl
-            )
-
-            (deflayer qwerty
-            @cmk 1    2    3    4    5    6    7    8    9    0    -    =    bspc
-            tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
-            esc  a    s    d    f    g    h    j    k    l    ;    '    ret
-            lsft z    x    c    v    b    n    m    ,    .    /    rsft
-            lctl lmet lalt           spc            ralt rmet rctl
             )
 
             (deflayer space-fn
@@ -97,7 +97,6 @@
             lsft [    ]    -    -    grv  S-=  S-'  '    S-7  S-\  rsft
             lctl lmet lalt           spc            ralt rmet rctl
             )
-
           '';
       };
     };

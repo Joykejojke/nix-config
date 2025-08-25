@@ -12,47 +12,28 @@
     };
   in {
     nixosConfigurations = {
-      donda = nixpkgs.lib.nixosSystem {
+      jojke = nixpkgs.lib.nixosSystem {
         specialArgs = {inherit inputs;};
+
         modules = [
           ./hosts/default/configuration.nix
           inputs.home-manager.nixosModules.home-manager
+
+          # Vim
           ({inputs, ...}: {
             imports = [
-              inputs.nixcats.nixosModules.default
+              inputs.nixcats.nixosModules.default   
             ];
-
             nixCats.enable = true;
-            #   environment.systemPackages = [
-            #     self.packages.${pkgs.stdenv.system}.nvf
-            #   ];
           })
         ];
       };
-
-      customISO = nixpkgs.lib.nixosSystem {
-        specialArgs = {inherit inputs;};
-        modules = [
-          ./hosts/customISO/configuration.nix
-        ];
-      };
-    };
-
-    packages.x86_64-linux = {
-      nvf =
-        (inputs.nvf.lib.neovimConfiguration {
-          inherit pkgs;
-          modules = [
-            ./modules/nvf
-          ];
-        })
-        .neovim;
     };
   };
 
+  # Dodatkowe moduly
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    #nixpkgs-stable.url = "github:NixOS/nixpkgs/nixos-24.11";
     nixpkgs-cad7255.url = "github:nixos/nixpkgs/cad72553776976da6754e035490f032e6dbf7012";
 
     home-manager = {

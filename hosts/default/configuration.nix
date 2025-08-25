@@ -5,26 +5,27 @@
   ...
 }: {
   imports = [
-    # Include the results of the hardware scan.
     ./hardware-configuration.nix
 
-    ../../modules/nixos/nvidia.nix
     ../../modules/nixos
   ];
 
-  users.users.donda = {
+  users.users.jojke = {
     isNormalUser = true;
-    description = "Donda";
+    description = "jojke";
     extraGroups = ["networkmanager" "wheel" "music" "realtime" "docker" "jackaudio" "audio"];
 
     packages = with pkgs; [
       kdePackages.kate
       kdePackages.gwenview
-      lm_sensors
     ];
 
     shell = pkgs.zsh;
   };
+
+  # Enable automatic login for the user.
+  # services.displayManager.autoLogin.enable = true;
+  # services.displayManager.autoLogin.user = "jojke";
 
   home-manager = {
     extraSpecialArgs = {inherit inputs;};
@@ -33,19 +34,20 @@
     useGlobalPkgs = true;
 
     users = {
-      "donda" = import ./home.nix;
+      "jojke" = import ./home.nix;
     };
 
     backupFileExtension = "hm-backup";
   };
 
+  # Do wybierania OS
   # Bootloader.
   boot = {
     loader.grub = {
       enable = true;
       device = "/dev/sda";
       useOSProber = true;
-      theme = lib.mkForce pkgs.sleek-grub-theme;
+      theme = lib.mkForce pkgs.catppuccin-grub;
     };
   };
 
@@ -66,15 +68,6 @@
       LC_TELEPHONE = "pl_PL.UTF-8";
       LC_TIME = "pl_PL.UTF-8";
     };
-
-    inputMethod = {
-      enable = true;
-      type = "fcitx5";
-      fcitx5.addons = with pkgs; [
-        fcitx5-mozc
-        fcitx5-gtk
-      ];
-    };
   };
 
   console.keyMap = "pl2";
@@ -85,62 +78,46 @@
   };
 
   environment.systemPackages = with pkgs; [
-    # node
-    # nodejs_23
-    # polkit_gnome
-    # wine
     base16-schemes
     cargo
-    cargo-cross
     clang
+    cmake
     fzf
     gh
     git
-    glib
-    glib-networking
     gnumake
-    go
-    gparted
+    gcc
     gtk3
     home-manager
     killall
-    ninja
-    rustup
-    webkitgtk_4_1
-    wine64
+    wine
     winetricks
-    yarn
+    just
   ];
 
   fonts.packages = with pkgs; [
     noto-fonts
-    #     noto-fonts-cjk-sans
     noto-fonts-emoji
-    liberation_ttf
     fira-code
     fira-code-symbols
-    mplus-outline-fonts.githubRelease
-    dina-font
-    proggyfonts
 
     victor-mono
     nerd-fonts.jetbrains-mono
     nerd-fonts.ubuntu
-    # nerd-fonts.cascadiacode
     nerd-fonts.fira-code
     nerd-fonts.droid-sans-mono
   ];
 
-  xdg.portal = {
-    enable = true;
-    xdgOpenUsePortal = true;
-    config = {
-      common.default = ["gtk"];
-    };
-  };
+  # xdg.portal = {
+  #   enable = true;
+  #   xdgOpenUsePortal = true;
+  #   config = {
+  #     common.default = ["kde"];
+  #   };
+  # };
 
   networking = {
-    hostName = "donda";
+    hostName = "jojke";
 
     networkmanager = {
       enable = true;
@@ -165,16 +142,6 @@
     };
   };
 
-  virtualisation = {
-    containers.enable = true;
-
-    podman = {
-      enable = true;
-      dockerCompat = true;
-      defaultNetwork.settings.dns_enabled = true;
-    };
-  };
-
   nixpkgs.config = {
     allowUnfree = true;
     allowUnfreePredicate = true;
@@ -182,4 +149,5 @@
 
   nix.settings.experimental-features = ["nix-command" "flakes"];
   system.stateVersion = "24.11";
+  #   system.stateVersion = "25.05";
 }

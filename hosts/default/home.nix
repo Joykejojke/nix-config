@@ -6,8 +6,8 @@
   #   backupFileExtension = "backup";
 
   home = {
-    username = "donda";
-    homeDirectory = "/home/donda";
+    username = "jojke";
+    homeDirectory = "/home/jojke";
 
     stateVersion = "24.05";
   };
@@ -24,7 +24,7 @@
   programs = {
     # git = {
     #   enable = true;
-    #   userName = "Donda";
+    #   userName = "jojke";
     #   # userEmail = "";
     #   extraConfig = {
     #     init.defaultBranch = "main";

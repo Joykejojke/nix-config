@@ -4,6 +4,7 @@
 {
   config,
   lib,
+  pkgs,
   modulesPath,
   ...
 }: {
@@ -11,27 +12,33 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot = {
-    initrd.availableKernelModules = ["uhci_hcd" "ehci_pci" "ata_piix" "pata_marvell" "usb_storage" "usbhid" "floppy" "sd_mod" "sr_mod"];
-    initrd.kernelModules = [];
-    kernelModules = [
-      "kvm-intel"
-      "firewire_ohci"
-      "firewire_core"
-    ];
-    extraModulePackages = [];
-  };
+  boot.initrd.availableKernelModules = ["nvme" "xhci_pci" "ahci" "usb_storage" "usbhid" "sd_mod"];
+  boot.initrd.kernelModules = [];
+  boot.kernelModules = [];
+  boot.extraModulePackages = [];
+  boot.supportedFilesystems = ["ntfs"];
 
-  fileSystems."/" = {
-    device = "/dev/disk/by-uuid/eb55de4b-9243-4b6b-9563-30e174a53d46";
-    fsType = "ext4";
+  fileSystems = {
+    "/" = {
+      device = "/dev/disk/by-uuid/6588e995-da1e-4b0c-98cb-0628a3f5da33";
+      fsType = "ext4";
+    };
+
+    # "run/media/games" = {
+    #   device = "/dev/disk/by-uuid/D43E5B5C3E5B36A8";
+    #   fsType = "ntfs-3g";
+    #   options = ["rw" "uid=UID"];
+    # };
   };
+  #
+  # fileSystems.“/run/media/heim/Games” = {
+  # device = “/dev/sdb1”;
+  # fsType = “ext4”;
+  # options = [“uid=1000,gid=100,forceuid,forcegid,x-systemd.automount,x-systemd.mount-timeout=5s”];
+  # };
 
   swapDevices = [
-    {
-      device = "/var/lib/swapfile";
-      size = 16 * 1024;
-    }
+    {device = "/dev/disk/by-uuid/3d6e7083-1b2f-4fe6-87db-8cd52f3bbfe9";}
   ];
 
   # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
@@ -39,9 +46,9 @@
   # still possible to use this option, but it's recommended to use it in conjunction
   # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
   networking.useDHCP = lib.mkDefault true;
-  # networking.interfaces.enp2s0.useDHCP = lib.mkDefault true;
-  # networking.interfaces.wlp4s0.useDHCP = lib.mkDefault true;
+  # networking.interfaces.enp31s0.useDHCP = lib.mkDefault true;
+  # networking.interfaces.wlp30s0.useDHCP = lib.mkDefault true;
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
-  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+  hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

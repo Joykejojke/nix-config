@@ -1,20 +1,17 @@
 {
   inputs,
+  pkgs,
   lib,
   ...
 }: let
-  pkgs-cad7255 = import inputs.nixpkgs-cad7255 {
-    system = "x86_64-linux";
-    config.allowUnfree = true;
-  };
-  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs-cad7255.system};
+  spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.system};
 in {
   # import the flake's module for your system
   imports = [inputs.spicetify-nix.homeManagerModules.default];
 
   # configure spicetify :)
   programs.spicetify = {
-    enable = false;
+    enable = true;
     theme = lib.mkForce spicePkgs.themes.comfy;
     colorScheme = lib.mkForce "rose-pine-moon";
 
@@ -36,7 +33,7 @@ in {
     ];
   };
 
-  home.packages = with pkgs-cad7255; [
-    spotify
+  home.packages = with pkgs; [
+    # spotify
   ];
 }
