@@ -20,7 +20,7 @@
 
   fileSystems = {
     "/" = {
-      device = "/dev/disk/by-uuid/6588e995-da1e-4b0c-98cb-0628a3f5da33";
+      device = "/dev/disk/by-uuid/AB5D61BE-F5BC-4942-93B0-A798F3D408CE";
       fsType = "ext4";
     };
 

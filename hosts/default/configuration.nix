@@ -45,7 +45,9 @@
   boot = {
     loader.grub = {
       enable = true;
-      device = "/dev/sda";
+#       device = "/dev/sda";
+      efiSupport = true;
+      devices = ["nodev"];
       useOSProber = true;
       theme = lib.mkForce pkgs.catppuccin-grub;
     };
@@ -97,7 +99,6 @@
 
   fonts.packages = with pkgs; [
     noto-fonts
-    noto-fonts-emoji
     fira-code
     fira-code-symbols
 
